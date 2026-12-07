@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Free tip calculator and bill splitter: tip presets 15–25%, optional tax, and the per-person share for any group size." />
+    <link rel="canonical" href="https://finance-tools-xi.vercel.app/calculators/tip-calculator.html" />
+    <meta property="og:title" content="Tip Calculator &amp; Bill Split — Finance Tools" />
+    <meta property="og:description" content="Free tip calculator and bill splitter: tip presets 15–25%, optional tax, and the per-person share for any group size." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://finance-tools-xi.vercel.app/calculators/tip-calculator.html" />
+    <link rel="icon" href="data:," />
+    <title>Tip Calculator &amp; Bill Split — Finance Tools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <!-- Adsterra Social Bar (publisher 3566230, ub43282 account) -->
+    <script data-cfasync="false" src="https://bauval.org/14/de863143f8869e0f02dde09d1705237d"></script>
+  </head>
+  <body>
+<div class="topbar"><div class="wrap topbar-in"><a class="brand" href="../index.html">Finance <span>Tools</span></a><nav class="topnav"><a href="../calculators.html">Calculators</a><a href="../guides.html">Guides</a><a href="../articles.html">Articles</a><a href="../faq.html">FAQ</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></div></div>
+    <main id="top" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../calculators.html">Calculators</a> &rsaquo; Tip Calculator & Bill Split</nav><div class="page-head"><h1>Tip Calculator & Bill Split</h1><p class="lede">Work out the tip on a restaurant bill, add tax if you like, and split the total fairly between everyone at the table.</p></div>
+<section class="panel panel-standalone" id="panel-tip">
+<div class="panel-grid">
+<div>
+<h3>Tip Calculator</h3>
+<p class="lede">Enter the bill, pick a tip, and split it — the numbers update as you type.</p>
+<div class="field"><div class="field-top"><label for="tipBillNum">Bill amount</label><span class="num-wrap"><span class="cur">$</span><input type="number" id="tipBillNum" min="0" step="0.01" value="100" /></span></div></div>
+<div class="field"><div class="field-top"><label>Tip</label></div>
+<div class="pills" id="tipPills">
+<button type="button" data-v="15">15%</button><button type="button" data-v="18">18%</button><button type="button" data-v="20" class="on">20%</button><button type="button" data-v="25">25%</button>
+</div>
+<div class="field-top" style="margin-top:12px"><label for="tipCustomNum">Custom tip %</label><span class="num-wrap"><input type="number" id="tipCustomNum" class="small" min="0" max="100" step="1" placeholder="e.g. 22" /><span class="cur">%</span></span></div>
+<p class="hint">Pick a preset or type your own percentage — the custom box wins.</p>
+</div>
+<div class="field"><div class="field-top"><label for="tipTaxNum">Tax % (optional)</label><span class="num-wrap"><input type="number" id="tipTaxNum" class="small" min="0" max="100" step="0.1" value="0" /><span class="cur">%</span></span></div><p class="hint">Sales tax on the bill, if you want it included in the total.</p></div>
+<div class="field"><div class="field-top"><label for="tipPeopleNum">Split between (people)</label><span class="num-wrap"><input type="number" id="tipPeopleNum" class="small" min="1" step="1" value="4" /></span></div></div>
+</div>
+<div>
+<div class="results" aria-live="polite">
+<div class="big-result"><div class="k">Each person pays</div><div class="v" id="tipPerOut">—</div></div>
+<dl>
+<div class="kv"><dt>Bill</dt><dd id="tipBillOut">—</dd></div>
+<div class="kv"><dt>Tax</dt><dd id="tipTaxOut">—</dd></div>
+<div class="kv"><dt>Tip (<span id="tipPctOut">20</span>%)</dt><dd id="tipTipOut">—</dd></div>
+<div class="kv"><dt>Total bill</dt><dd id="tipTotalOut">—</dd></div>
+</dl>
+</div>
+<p class="note">The tip is worked out on the bill before tax, which is how most US restaurants expect it. $100 with a 20% tip split 4 ways is $30.00 each.</p>
+</div>
+</div>
+</section>
+
+<div class="howto"><h2>How to use</h2>
+<ol><li>Enter the bill amount from the receipt.</li><li>Pick a tip — 15%, 18%, 20% or 25% — or type your own percentage.</li><li>Add the sales-tax rate if you want tax included in the total.</li><li>Set how many people are splitting the bill to see what each person pays.</li></ol>
+<p>In the US, 15–20% is the usual tip for table service and 20–25% for great service. The tip here is calculated on the bill before tax.</p></div>
+<div class="related"><strong>Also try:</strong> <a href="unit-converter.html">Unit Converter</a> &middot; <a href="paycheck-calculator.html">Paycheck & Overtime Calculator</a> &middot; <a href="pill-reminder.html">Pill Reminder</a> &middot; <a href="../calculators.html">All calculators</a></div>
+<script>
+(function(){
+function num(id){var el=document.getElementById(id);if(!el)return 0;var v=parseFloat(el.value);return isFinite(v)?v:0;}
+function setText(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;}
+function money(n){return "$"+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function r2(n){return Math.round(n*100)/100;}
+var tipPct=20;
+function calcTip(){
+  var bill=Math.max(0,num("tipBillNum"));
+  var taxPct=Math.max(0,num("tipTaxNum"));
+  var people=Math.max(1,Math.floor(num("tipPeopleNum"))||1);
+  var tax=r2(bill*taxPct/100);
+  var tip=r2(bill*tipPct/100);
+  var total=r2(bill+tax+tip);
+  setText("tipBillOut",money(bill));
+  setText("tipTaxOut",money(tax));
+  setText("tipTipOut",money(tip));
+  setText("tipTotalOut",money(total));
+  setText("tipPerOut",money(r2(total/people)));
+  setText("tipPctOut",String(tipPct));
+}
+document.getElementById("tipPills").addEventListener("click",function(e){
+  if(e.target.tagName!=="BUTTON")return;
+  tipPct=+e.target.getAttribute("data-v");
+  var b=this.querySelectorAll("button");
+  for(var i=0;i<b.length;i++)b[i].classList.remove("on");
+  e.target.classList.add("on");
+  document.getElementById("tipCustomNum").value="";
+  calcTip();
+});
+document.getElementById("tipCustomNum").addEventListener("input",function(){
+  var v=parseFloat(this.value);
+  if(isFinite(v)&&v>=0){
+    tipPct=v;
+    var b=document.getElementById("tipPills").querySelectorAll("button");
+    for(var i=0;i<b.length;i++)b[i].classList.remove("on");
+    calcTip();
+  }
+});
+["tipBillNum","tipTaxNum","tipPeopleNum"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",calcTip);
+});
+calcTip();
+})();
+</script>
+
+    <!-- Adsterra Native Banner -->
+    <div class="ad-native">
+      <script async="async" data-cfasync="false" src="https://bauval.org/21/45570a24e55bd4212a8fcf470ba1aad9"></script>
+      <div id="container-45570a24e55bd4212a8fcf470ba1aad9"></div>
+    </div>
+    </main>
+<footer>
+      <div class="wrap foot-in">
+        <div>
+          <h4>Finance Tools</h4>
+          <p>Free EMI, loan, compound interest and savings calculators with the formulas shown, worked examples, and plain-language guides. Educational only — not financial advice.</p>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="../calculators/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../calculators/loan-prepayment.html">Loan &amp; Prepayment</a></li>
+            <li><a href="../calculators/compound-interest.html">Compound Interest</a></li>
+            <li><a href="../calculators/savings-goal.html">Savings Goal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Site</h4>
+          <ul>
+            <li><a href="../guides.html">Guides</a></li>
+            <li><a href="../articles.html">Articles</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+            <li><a href="../terms.html">Terms of Use</a></li>
+            <li><a href="../dmca.html">Copyright &amp; DMCA</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap fineprint">© 2026 Finance Tools. All calculations run locally in your browser; figures are estimates for education and planning, not financial advice.</div>
+    </footer>
+    <script src="../assets/calculators.js"></script>
+  </body>
+</html>

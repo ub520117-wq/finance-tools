@@ -256,3 +256,23 @@
 .pin-figure{max-width:280px;margin:24px 0}
 .pin-figure img{width:100%;height:auto;border-radius:12px;box-shadow:var(--shadow)}
 .pin-figure figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
+/* ---------- USA Daily Tools additions ---------- */
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pills button{padding:8px 16px;border-radius:999px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.pills button.on{background:var(--accent);color:#fff}
+.btn{display:inline-block;padding:12px 20px;margin-top:6px;background:var(--accent);color:#fff;border:none;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.med{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.med.due{border-color:#d97706;background:#fffbeb}
+.med b{font-size:.98rem}
+.med small{color:var(--muted);display:block;margin-top:2px}
+.med .taken{color:var(--accent);font-weight:700;font-size:.9rem;cursor:pointer;white-space:nowrap}
+.med .del{border:none;background:none;color:#dc2626;font-size:1.1rem;cursor:pointer;padding:2px 6px}
+.dose{display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;font-size:.92rem;cursor:pointer}
+.dose input{accent-color:var(--accent);width:18px;height:18px}
+.howto{margin-top:28px}
+.howto h2{font-size:1.45rem;margin-bottom:8px}
+.howto ol,.howto ul{margin:0 0 12px;padding-left:22px}
+.howto li{margin:6px 0}
+.howto p{margin:0 0 12px}
+.swap-btn{align-self:end;padding:8px 12px;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:700;cursor:pointer}

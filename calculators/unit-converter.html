@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Free unit converter: length, weight, volume, temperature and speed, with US units first and instant results as you type." />
+    <link rel="canonical" href="https://finance-tools-xi.vercel.app/calculators/unit-converter.html" />
+    <meta property="og:title" content="Unit Converter — Finance Tools" />
+    <meta property="og:description" content="Free unit converter: length, weight, volume, temperature and speed, with US units first and instant results as you type." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://finance-tools-xi.vercel.app/calculators/unit-converter.html" />
+    <link rel="icon" href="data:," />
+    <title>Unit Converter — Finance Tools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <!-- Adsterra Social Bar (publisher 3566230, ub43282 account) -->
+    <script data-cfasync="false" src="https://bauval.org/14/de863143f8869e0f02dde09d1705237d"></script>
+  </head>
+  <body>
+<div class="topbar"><div class="wrap topbar-in"><a class="brand" href="../index.html">Finance <span>Tools</span></a><nav class="topnav"><a href="../calculators.html">Calculators</a><a href="../guides.html">Guides</a><a href="../articles.html">Articles</a><a href="../faq.html">FAQ</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></div></div>
+    <main id="top" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="../calculators.html">Calculators</a> &rsaquo; Unit Converter</nav><div class="page-head"><h1>Unit Converter</h1><p class="lede">Convert miles to kilometres, pounds to kilograms, gallons to litres, Fahrenheit to Celsius and mph to km/h — US units first.</p></div>
+<section class="panel panel-standalone" id="panel-unit">
+<div class="panel-grid">
+<div>
+<h3>Unit Converter</h3>
+<p class="lede">Pick a category, choose the units, and type a value — the result appears instantly.</p>
+<div class="field"><div class="field-top"><label for="convCat">Category</label></div>
+<select id="convCat">
+<option value="length">Length — miles, km, feet</option>
+<option value="weight">Weight — pounds, kg, ounces</option>
+<option value="volume">Volume — gallons, litres, cups</option>
+<option value="temp">Temperature — °F, °C, Kelvin</option>
+<option value="speed">Speed — mph, km/h</option>
+</select></div>
+<div class="field"><div class="field-top"><label for="convFrom">From</label></div><select id="convFrom"></select></div>
+<div class="field"><div class="field-top"><label for="convTo">To</label></div><select id="convTo"></select></div>
+<div class="field"><button type="button" class="swap-btn" id="convSwap">&#8646; Swap units</button></div>
+<div class="field"><div class="field-top"><label for="convVal">Amount</label><span class="num-wrap"><input type="number" id="convVal" step="any" value="10" /></span></div></div>
+</div>
+<div>
+<div class="results" aria-live="polite">
+<div class="big-result"><div class="k">Converted</div><div class="v" id="convOut">—</div></div>
+<dl>
+<div class="kv"><dt>Conversion</dt><dd id="convLabel">—</dd></div>
+</dl>
+</div>
+<p class="note">10 miles is 16.09 kilometres. US units are listed first in every category, so the units you meet in the US and UK are one click away.</p>
+</div>
+</div>
+</section>
+
+<div class="howto"><h2>How to use</h2>
+<ol><li>Choose a category — length, weight, volume, temperature or speed.</li><li>Pick the unit you are converting from and the unit you want.</li><li>Type the amount; the result updates as you type.</li><li>Use the swap button to flip the direction in one click.</li></ol>
+<p>Temperature converts exactly between Fahrenheit, Celsius and Kelvin. Everything else converts through a standard base unit (metres, kilograms, litres or metres per second).</p></div>
+<div class="related"><strong>Also try:</strong> <a href="tip-calculator.html">Tip Calculator & Bill Split</a> &middot; <a href="paycheck-calculator.html">Paycheck & Overtime Calculator</a> &middot; <a href="pill-reminder.html">Pill Reminder</a> &middot; <a href="../calculators.html">All calculators</a></div>
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+function r2(n){return Math.round(n*100)/100;}
+var UNITS={
+  length:{mi:1609.344,km:1000,m:1,yd:0.9144,ft:0.3048,inch:0.0254,cm:0.01},
+  weight:{lb:0.45359237,kg:1,oz:0.0283495231,g:0.001,st:6.35029},
+  volume:{gal:3.78541,L:1,ml:0.001,cup:0.236588,floz:0.0295735,tbsp:0.0147868,tsp:0.00492892},
+  speed:{mph:0.44704,kmh:0.277778,ms:1,kn:0.514444}
+};
+var LABELS={
+  length:[["mi","Miles (mi)"],["km","Kilometres (km)"],["m","Metres (m)"],["yd","Yards (yd)"],["ft","Feet (ft)"],["inch","Inches (in)"],["cm","Centimetres (cm)"]],
+  weight:[["lb","Pounds (lb)"],["kg","Kilograms (kg)"],["oz","Ounces (oz)"],["g","Grams (g)"],["st","Stones (st)"]],
+  volume:[["gal","Gallons (gal)"],["L","Litres (L)"],["ml","Millilitres (ml)"],["cup","Cups"],["floz","Fluid ounces (fl oz)"],["tbsp","Tablespoons"],["tsp","Teaspoons"]],
+  temp:[["F","Fahrenheit (°F)"],["C","Celsius (°C)"],["K","Kelvin (K)"]],
+  speed:[["mph","Miles per hour (mph)"],["kmh","Kilometres per hour (km/h)"],["ms","Metres per second (m/s)"],["kn","Knots (kn)"]]
+};
+function convert(value,category,from,to){
+  value=+value||0;
+  if(from===to)return r2(value);
+  if(category==="temp"){
+    var c;
+    if(from==="F")c=(value-32)*5/9;
+    else if(from==="K")c=value-273.15;
+    else c=value;
+    if(to==="F")return r2(c*9/5+32);
+    if(to==="K")return r2(c+273.15);
+    return r2(c);
+  }
+  var table=UNITS[category];
+  if(!table||!(from in table)||!(to in table))return NaN;
+  return r2(value*table[from]/table[to]);
+}
+function fillUnits(){
+  var cat=$("convCat").value,opts=LABELS[cat];
+  function fill(sel,def){
+    sel.innerHTML=opts.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join("");
+    sel.value=def;
+  }
+  fill($("convFrom"),opts[0][0]);
+  fill($("convTo"),opts[1][0]);
+  calcConv();
+}
+function calcConv(){
+  var v=convert($("convVal").value,$("convCat").value,$("convFrom").value,$("convTo").value);
+  $("convOut").textContent=isNaN(v)?"—":String(v);
+  var fl=$("convFrom"),tl=$("convTo");
+  $("convLabel").textContent=fl.options[fl.selectedIndex].text+" → "+tl.options[tl.selectedIndex].text;
+}
+$("convCat").addEventListener("change",fillUnits);
+$("convFrom").addEventListener("change",calcConv);
+$("convTo").addEventListener("change",calcConv);
+$("convVal").addEventListener("input",calcConv);
+$("convSwap").addEventListener("click",function(){
+  var f=$("convFrom").value;
+  $("convFrom").value=$("convTo").value;
+  $("convTo").value=f;
+  calcConv();
+});
+fillUnits();
+})();
+</script>
+
+    <!-- Adsterra Native Banner -->
+    <div class="ad-native">
+      <script async="async" data-cfasync="false" src="https://bauval.org/21/45570a24e55bd4212a8fcf470ba1aad9"></script>
+      <div id="container-45570a24e55bd4212a8fcf470ba1aad9"></div>
+    </div>
+    </main>
+<footer>
+      <div class="wrap foot-in">
+        <div>
+          <h4>Finance Tools</h4>
+          <p>Free EMI, loan, compound interest and savings calculators with the formulas shown, worked examples, and plain-language guides. Educational only — not financial advice.</p>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="../calculators/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../calculators/loan-prepayment.html">Loan &amp; Prepayment</a></li>
+            <li><a href="../calculators/compound-interest.html">Compound Interest</a></li>
+            <li><a href="../calculators/savings-goal.html">Savings Goal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Site</h4>
+          <ul>
+            <li><a href="../guides.html">Guides</a></li>
+            <li><a href="../articles.html">Articles</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+            <li><a href="../terms.html">Terms of Use</a></li>
+            <li><a href="../dmca.html">Copyright &amp; DMCA</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap fineprint">© 2026 Finance Tools. All calculations run locally in your browser; figures are estimates for education and planning, not financial advice.</div>
+    </footer>
+    <script src="../assets/calculators.js"></script>
+  </body>
+</html>
